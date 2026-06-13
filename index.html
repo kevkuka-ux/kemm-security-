@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+    <title>Kroil Security Ltd</title>
+
+    <style>
+
+      /* ── GLOBAL ── */
+      body {
+        background-color: #0A0A0A;
+        color: white;
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* ── NAVIGATION BAR ── */
+      .navbar {
+        background-color: #1A1A1A;
+        padding: 20px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        color: white;
+        font-size: 22px;
+        font-weight: bold;
+      }
+
+      .logo span {
+        color: #C9A84C;
+      }
+
+      .nav-button {
+        background-color: #C9A84C;
+        color: black;
+        padding: 10px 20px;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 14px;
+      }
+
+      /* ── HERO SECTION ── */
+      .hero {
+        padding: 80px 40px;
+        background-color: #0A0A0A;
+      }
+
+      .hero h1 {
+        color: #C9A84C;
+        font-size: 56px;
+        margin-bottom: 10px;
+      }
+
+      .hero p {
+        color: #888880;
+        font-size: 18px;
+        max-width: 500px;
+        margin-bottom: 30px;
+      }
+
+      .hero-button {
+        background-color: #C9A84C;
+        color: black;
+        padding: 14px 28px;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 15px;
+      }
+
+      /* ── SERVICES SECTION ── */
+      .services {
+        padding: 60px 40px;
+        background-color: #111111;
+      }
+
+      .services h2 {
+        color: #C9A84C;
+        font-size: 32px;
+        margin-bottom: 30px;
+      }
+
+      .cards-row {
+        display: flex;
+        gap: 20px;
+      }
+
+      .card {
+        background-color: #1A1A1A;
+        border-left: 3px solid #C9A84C;
+        padding: 24px;
+        flex: 1;
+      }
+
+      .card h3 {
+        color: white;
+        font-size: 18px;
+        margin-bottom: 10px;
+      }
+
+      .card p {
+        color: #888880;
+        font-size: 14px;
+        line-height: 1.7;
+      }
+
+      /* ── CONTACT SECTION ── */
+      .contact {
+        padding: 60px 40px;
+        background-color: #0A0A0A;
+      }
+
+      .contact h2 {
+        color: #C9A84C;
+        font-size: 32px;
+        margin-bottom: 20px;
+      }
+
+      .contact p {
+        color: #888880;
+        font-size: 16px;
+        margin-bottom: 8px;
+      }
+
+      /* ── FOOTER ── */
+      .footer {
+        background-color: #1A1A1A;
+        padding: 24px 40px;
+        color: #888880;
+        font-size: 13px;
+        border-top: 1px solid #C9A84C;
+      }
+
+    </style>
+  </head>
+
+  <body>
+
+    <!-- NAVIGATION -->
+    <div class="navbar">
+      <div class="logo">Kroil<span>.</span>Security</div>
+      <a href="#contact" class="nav-button">Get a Quote</a>
+    </div>
+
+    <!-- HERO -->
+    <div class="hero">
+      <h1>Protection You Can Count On.</h1>
+      <p>Kenya's trusted security partner — licensed, regulated, and ready 24/7.</p>
+      <a href="#contact" class="hero-button">Request a Security Assessment</a>
+    </div>
+
+    <!-- SERVICES -->
+    <div class="services">
+      <h2>Our Services</h2>
+      <div class="cards-row">
+
+        <div class="card">
+          <h3>Manned Guarding</h3>
+          <p>Professionally trained and licensed security officers deployed to protect your premises around the clock.</p>
+        </div>
+
+        <div class="card">
+          <h3>CCTV & Surveillance</h3>
+          <p>End-to-end surveillance system design, installation, and monitoring — compliant with Kenya's Data Protection Act, 2019.</p>
+        </div>
+
+        <div class="card">
+          <h3>Alarm Systems</h3>
+          <p>Intelligent alarm solutions with 24/7 monitoring and rapid response dispatch integrated with our control room.</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CONTACT FORM -->
+    <div class="contact" id="contact">
+      <h2>Contact Us</h2>
+      <p>📞 Phone: +254 740702223</p>
+      <p>📧 Email: info@kroilsecurity.co.ke</p>
+      <p>📍 Nairobi, Kenya</p>
+
+      <br>
+
+      <input id="nameInput" type="text" placeholder="Your name"
+        style="padding:12px; width:300px; background:#1A1A1A;
+               border:1px solid #C9A84C; color:white; font-size:15px;"/>
+
+      <br><br>
+
+      <input id="phoneInput" type="text" placeholder="Your phone number"
+        style="padding:12px; width:300px; background:#1A1A1A;
+               border:1px solid #C9A84C; color:white; font-size:15px;"/>
+
+      <br><br>
+
+      <button onclick="submitForm()"
+        style="background:#C9A84C; color:black; padding:12px 28px;
+               border:none; font-size:15px; font-weight:bold; cursor:pointer;">
+        Send Enquiry
+      </button>
+
+      <br><br>
+
+      <p id="confirmMessage" style="color:#C9A84C; display:none;">
+        ✅ Thank you! We will call you back within 24 hours.
+      </p>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+      function submitForm() {
+
+        // Read what the user typed
+        var name  = document.getElementById("nameInput").value;
+        var phone = document.getElementById("phoneInput").value;
+
+        // Check they filled both fields
+        if (name === "" || phone === "") {
+          alert("Please enter your name and phone number.");
+          return;
+        }
+
+        // Show the confirmation message
+        document.getElementById("confirmMessage").style.display = "block";
+
+        // Clear the inputs
+        document.getElementById("nameInput").value  = "";
+        document.getElementById("phoneInput").value = "";
+
+      }
+
+    </script>
